@@ -2,197 +2,147 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wael El Hajjar</title>
-<meta name="description" content="Software engineer in Manchester. Founded and shipped a payments network to both app stores. Rust, Kotlin, Swift, TypeScript. Looking for the next role.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Software engineer in Manchester. Founding engineer of a payments network shipped to both app stores. Rust, Kotlin, Swift, TypeScript. Looking for the next role.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Archivo,Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/device.css">
+<link rel="stylesheet" href="css/home.css">
+<script src="js/diag.js" defer></script>
+<script type="module">
+  import initReview from './js/review.js';
+  import initClock from './js/bar.js';
+  import initReveal from './js/reveal.js';
+  import initStack from './js/stack.js';
+  import initMedia from './js/media.js';
+  import { composite } from './js/screen.js';
+  import initConstellation, { exchangeFrom } from './js/constellation.js';
+  initReview();
+  initClock(document.getElementById('clock'));
+  initReveal();
+  initStack(document.getElementById('work'));
+  initMedia(document.getElementById('work'));
+  document.querySelectorAll('.scene').forEach(composite);
+  const chat = document.getElementById('thursday-chat');
+  initConstellation(document.querySelector('#c-thursday .constellation'), chat, { exchange: exchangeFrom(chat), hover: true, from: [.8, .6] });
+</script>
 </head>
 <body>
-<div class="page">
 
-<header class="masthead">
-  <a class="masthead-name" href="/">Wael El Hajjar</a>
-  <p class="masthead-line">Software engineer, Manchester</p>
-  <nav class="masthead-nav" aria-label="Sections">
-    <a href="#s01">Work</a>
-    <a href="#how">How I work</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<header class="bar"><span class="bar-time">Local <b id="clock"></b></span><span class="bar-mark" aria-hidden="true">: :</span><a class="btn" href="#contact">Let's talk</a></header>
 
-<section class="cover" aria-label="Introduction">
-  <div class="cover-text">
-    <h1 class="cover-head">Goes as deep as the problem needs.</h1>
-    <p class="standfirst">Production web and mobile systems, and whatever sits underneath them. For the last year: a payments network founded and shipped to both app stores, most of it alone, from the Swift and Kotlin apps down to the Rust that signs the transactions.</p>
-    <aside class="cover-note">
-      <p><strong>Looking for the next role.</strong> Full-stack, mobile or product engineering, on a team that ships. Available now. Remote UK, or hybrid from Manchester.</p>
-      <p><a href="mailto:wael@thedigitalsandbox.co.uk">wael@thedigitalsandbox.co.uk</a> <span class="sep">/</span> <a href="https://github.com/The-Digital-Sandbox">GitHub</a></p>
-    </aside>
-  </div>
-
-  <figure class="hero-figure" id="hero-figure">
-    <canvas id="depth" width="760" height="600" aria-label="A mesh shown at three depths: the surface people see, the grid the shader rebuilds, and the bytes the file holds"></canvas>
-    <figcaption id="cap-depth">Drag to turn it. Scroll to take it apart: the surface, the grid the shader rebuilds, and the bytes the file actually holds.</figcaption>
-  </figure>
+<main>
+<section class="hero" id="hero">
+  <h1 class="hero-head display reveal">Goes as deep<br>as the problem needs</h1>
+  <p class="hero-sub reveal">Production web and mobile systems, and whatever sits underneath them. A payments network shipped to both app stores as founding engineer, most of it alone.</p>
+  <div class="hero-foot"><span>Based in <b>Manchester, UK</b></span><span><b>Wael El Hajjar</b> | Software engineer</span></div>
 </section>
 
-<nav class="contents" aria-label="Contents">
-  <a href="#s01"><span class="folio">01</span>Spondula</a>
-  <a href="#s02"><span class="folio">02</span>Crimson Desert</a>
-  <a href="#s03"><span class="folio">03</span>Thursday</a>
-  <a href="#s04"><span class="folio">04</span>Earlier work</a>
-  <a href="#s05"><span class="folio">05</span>Smaller things</a>
-  <a href="#how"><span class="folio">06</span>How I work</a>
-</nav>
-
-<article id="s01" class="spread">
-  <header class="spread-head">
-    <span class="folio">01</span>
-    <p class="kicker">Spondula, a global payments network. Founder and engineer, 2025 to now. Live in beta since June 2026 on the <a href="https://apps.apple.com/gb/app/spondula/id6798353183">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.spondula.wallet">Google Play</a>.</p>
-    <h2>Send to a handle. One implementation of the maths underneath.</h2>
-  </header>
-  <div class="spread-text">
-    <p>Your S-Handle is your payment identity, the payment equivalent of a username. You share it instead of account numbers, sort codes, IBANs or wallet addresses, and transfers between handles on the network are free. The figure on the right is the idea in motion; the recordings beneath it are the real iOS app.</p>
-    <p>Nine repos, most of them mine end to end: a TypeScript web wallet and gateway, an admin console, a merchant gateway, a status page, an article studio, a Kotlin and Compose Android app, a SwiftUI iOS app, and a Rust ledger underneath. Alongside them a motion kit in Remotion whose compositions are prop-driven templates, so the teaser in the recordings is rendered from data, not edited by hand.</p>
-    <p>The decision I would defend hardest is the signing core. A wallet that signs payments on two platforms should have one implementation of the maths, so key derivation, signing and addresses are one Rust crate exposed to Swift and Kotlin through UniFFI, with the golden vector pinned at three layers and the signature path cross-checked against the reference JavaScript implementation. Public as <a href="https://github.com/The-Digital-Sandbox/sr25519-uniffi">sr25519-uniffi</a>.</p>
-  </div>
-  <figure class="spread-figure figure-canvas" id="fig-handles">
-    <canvas id="handles" width="720" height="560" aria-label="Handles on a network; click two to send a payment between them"></canvas>
-    <div class="controls">
-      <span class="hint" id="cap-handles-hint">Click a handle, then another, to send between them.</span>
+<div id="work" class="stack">
+  <a class="card" id="c-spondula-apps" href="projects/spondula-apps.html" style="--ground: #0B1F3F; --card-ink: #fff">
+    <div class="grain"></div>
+    <div class="card-inner">
+      <p class="card-desc">A payments network, built and shipped to both app stores.</p>
+      <span class="card-idx">01 / 06</span>
+      <div class="scene" data-scene="spondula-apps-card">
+        <div class="phone"><div class="notch"></div><video class="screen" data-screen="0" muted loop playsinline preload="metadata" poster="img/poster-send.jpg"><source src="media/send.mp4" type="video/mp4"></video></div>
+      </div>
+      <h2 class="card-name display">Spondula apps</h2>
+      <span class="btn">View project</span>
     </div>
-    <figcaption id="cap-handles">Sending between S-Handles: no account numbers on either side, free, and both sides see it land at once. Amounts and names here are illustrative.</figcaption>
-  </figure>
-  <div class="recordings" aria-label="Recordings of the real app">
-    <figure><video muted loop playsinline preload="metadata" poster="img/spondula-send.png"><source src="media/send.mp4" type="video/mp4"></video><figcaption>Send, iOS</figcaption></figure>
-    <figure><video muted loop playsinline preload="metadata"><source src="media/chat.mp4" type="video/mp4"></video><figcaption>Pay in chat, iOS</figcaption></figure>
-    <figure><video muted loop playsinline preload="metadata"><source src="media/teaser.mp4" type="video/mp4"></video><figcaption>Teaser, Remotion</figcaption></figure>
-  </div>
-</article>
-
-<article id="s02" class="spread">
-  <header class="spread-head">
-    <span class="folio">02</span>
-    <p class="kicker">Reverse engineering Crimson Desert's skinned-mesh format, 2026. <a href="https://github.com/The-Digital-Sandbox/crimson-desert-got-dragon-mod">Public repo</a>, MIT.</p>
-    <h2>The engine does not store 3D positions at all.</h2>
-  </header>
-  <div class="spread-text">
-    <p>The format is undocumented and every existing extractor gave up on it. The reason turned out to be that the file holds no positions. The vertex shader reconstructs them at runtime from six quantised bytes per vertex and a bounding box per submesh, which I found by tracing a single draw in PIX and reading the compiled shader.</p>
-    <p>The figure shows what that means. Drag the precision down and watch the surface snap to a coarser grid: the mesh only ever exists as a fraction of its bounding box. From that finding came a codec that decodes and re-encodes the format, patchers that redirect assets to a staging directory so the game's own files are never touched, and CPU replays of the shader stages checked against the capture until the residual was explained.</p>
-    <p>The repo also keeps the approaches that looked right and were wrong, so nobody repeats them. The C++ loader DLL that hooks the game's file API is a separate project.</p>
-  </div>
-  <figure class="spread-figure figure-canvas" id="fig-quant">
-    <canvas id="quant" width="720" height="560" aria-label="A synthetic mesh reconstructed from quantised coordinates at adjustable precision"></canvas>
-    <div class="controls">
-      <label for="bits">Precision <output id="bits-out">16 bits</output></label>
-      <input id="bits" type="range" min="2" max="16" value="16" step="1">
-      <label class="check"><input id="bbox" type="checkbox" checked> Show bounding box</label>
+  </a>
+  <a class="card" id="c-spondula-web" href="projects/spondula-web.html" style="--ground: #EEF2F8; --card-ink: #0B1F3F">
+    <div class="grain"></div>
+    <div class="card-inner">
+      <p class="card-desc">The wallet webapp and the marketing site behind the apps.</p>
+      <span class="card-idx">02 / 06</span>
+      <div class="scene" data-scene="spondula-web-card">
+        <div class="laptop"><div class="lid"><img class="screen" data-screen="0" src="img/placeholder-web.png" alt=""></div><div class="base"></div></div>
+      </div>
+      <h2 class="card-name display">Spondula web</h2>
+      <span class="btn">View project</span>
     </div>
-    <figcaption>Illustration with a synthetic surface, not game data. Positions are rebuilt as bbox_min + (u / (2^bits - 1)) * bbox_dim, exactly as the shader does at 16 bits.</figcaption>
-  </figure>
-</article>
-
-<article id="s03" class="spread">
-  <header class="spread-head">
-    <span class="folio">03</span>
-    <p class="kicker">Thursday, a personal chief of staff, and <a href="https://github.com/The-Digital-Sandbox/vault-brain">vault-brain</a>, its memory pipeline, released on its own.</p>
-    <h2>A memory it maintains itself.</h2>
-  </header>
-  <div class="spread-text">
-    <p>Thursday answers on WhatsApp and email. Behind it is a Node server with a React ops deck, a headless CLI runner for the model with per-thread session continuity, and a morning brief, an end-of-day review and an obligation ledger that run without being asked.</p>
-    <p>The part worth publishing is how it remembers. An agent that remembers across sessions needs its memory maintained, not just appended. Three stages run nightly over a markdown vault, and the figure runs them on the toolkit's own test fixture: walk the day's captures into typed atoms on entity notes, reconcile duplicate entities and repoint every link, then type the relationships and promote well-connected notes into insight hubs. Ledgers make each stage idempotent, a budget governor can skip a night, and the model is any command that reads a prompt on stdin. No dependencies, 51 tests.</p>
-  </div>
-  <figure class="spread-figure figure-canvas" id="fig-graph">
-    <canvas id="graph" width="720" height="560" aria-label="Notes in a vault being walked, reconciled and linked"></canvas>
-    <div class="controls stage-controls" role="group" aria-label="Stages">
-      <button data-stage="0" class="is-on">Walk</button>
-      <button data-stage="1">Reconcile</button>
-      <button data-stage="2">Link</button>
+  </a>
+  <a class="card" id="c-crimson-desert" href="projects/crimson-desert.html" style="--ground: #1A0A0C; --card-ink: #fff">
+    <div class="grain"></div>
+    <div class="card-inner">
+      <p class="card-desc">Game of Thrones dragons rebuilt inside a game that never had them.</p>
+      <span class="card-idx">03 / 06</span>
+      <div class="scene" data-scene="crimson-desert-card">
+        <div class="slot">In-game capture coming</div>
+      </div>
+      <h2 class="card-name display">Crimson Desert</h2>
+      <span class="btn">View project</span>
     </div>
-    <figcaption id="cap-graph">Walk: five session captures become atoms on entity notes.</figcaption>
-  </figure>
-</article>
-
-<article id="s04" class="spread spread-double">
-  <header class="spread-head">
-    <span class="folio">04</span>
-    <p class="kicker">Before and alongside Spondula: The Digital Sandbox, Autotube, Fincore.</p>
-    <h2>Products, and one prototype.</h2>
-  </header>
-  <div class="spread-text">
-    <p><strong>The Digital Sandbox</strong> is a customer-messaging platform for small businesses: an embeddable chat widget, campaigns and flows, Meta integrations for Facebook, Instagram and WhatsApp, and a React Native companion app. Next.js, deployed on Google Cloud. The figure on the right runs the core flow; the live site can be opened inside it.</p>
-    <p><strong>Autotube</strong> is a multi-tenant short-video generator. Brand configuration drives the Remotion compositions, so one video engine serves every tenant with their own fonts, colours and presenter overlays, on top of tenant-scoped data rules and a render job queue.</p>
-    <p><strong><a href="https://github.com/The-Digital-Sandbox/Fincore.AI">Fincore</a></strong> is the prototype: a fintech app that reads your Big Five personality profile and reframes spending decisions through it. 38 screens in Next.js and an Expo twin. The second figure is the profile the whole app is built on.</p>
-  </div>
-  <figure class="spread-figure figure-canvas" id="fig-flow">
-    <canvas id="flow" width="720" height="360" aria-label="A comment on a social post triggers a keyword rule, an automatic reply, and a conversation"></canvas>
-    <div class="controls">
-      <label for="keyword">Trigger word <input id="keyword" type="text" value="INFO" maxlength="12" spellcheck="false"></label>
-      <button id="run-flow" class="pill">Run again</button>
-      <button id="load-tds" class="pill pill-quiet">Open the live site here</button>
+  </a>
+  <a class="card" id="c-thursday" href="projects/thursday.html" style="--ground: #07100C; --card-ink: #fff">
+    <div class="grain"></div>
+    <div class="card-inner">
+      <p class="card-desc">An assistant that runs a company from Telegram, with a memory.</p>
+      <span class="card-idx">04 / 06</span>
+      <canvas class="constellation" aria-hidden="true"></canvas>
+      <div class="scene" data-scene="thursday-card" data-fit="device">
+        <div class="phone"><div class="notch"></div><div class="screen chat" data-screen="0" id="thursday-chat">
+          <div class="chat-title">THURSDAY</div>
+          <div class="bubble in">Weekly email is drafted. 412 recipients, three segments. Send?</div>
+          <div class="bubble out">Change the subject line, then go.</div>
+          <div class="bubble in">Sent at 09:02. Two replies need you, summaries below.</div>
+        </div></div>
+      </div>
+      <h2 class="card-name display">Thursday</h2>
+      <span class="btn">View project</span>
     </div>
-    <figcaption id="cap-flow">The Digital Sandbox: a comment containing the trigger word becomes a direct message and a conversation, without anyone at the business touching it.</figcaption>
-    <div class="browser is-hidden" id="tds-browser">
-      <div class="browser-bar"><span></span><span></span><span></span><em>thedigitalsandbox.co.uk</em></div>
-      <div class="browser-body"><iframe id="tds-frame" title="The Digital Sandbox, live" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+  </a>
+  <a class="card" id="c-the-digital-sandbox" href="projects/the-digital-sandbox.html" style="--ground: #D8D4CC; --card-ink: #111111">
+    <div class="grain"></div>
+    <div class="card-inner">
+      <p class="card-desc">A studio site and a SaaS behind it, built and run end to end.</p>
+      <span class="card-idx">05 / 06</span>
+      <div class="scene" data-scene="the-digital-sandbox-card">
+        <div class="laptop"><div class="lid"><img class="screen" data-screen="0" src="img/tds-home.jpg" alt=""></div><div class="base"></div></div>
+      </div>
+      <h2 class="card-name display">The Digital Sandbox</h2>
+      <span class="btn">View project</span>
     </div>
-  </figure>
-  <figure class="spread-figure figure-canvas" id="fig-ocean">
-    <canvas id="ocean" width="720" height="420" aria-label="Five personality traits as a radar chart, driven by the sliders"></canvas>
-    <div class="controls ocean-controls">
-      <label>Openness <input type="range" min="0" max="100" value="72" data-trait="0"></label>
-      <label>Conscientiousness <input type="range" min="0" max="100" value="45" data-trait="1"></label>
-      <label>Extraversion <input type="range" min="0" max="100" value="81" data-trait="2"></label>
-      <label>Agreeableness <input type="range" min="0" max="100" value="63" data-trait="3"></label>
-      <label>Neuroticism <input type="range" min="0" max="100" value="38" data-trait="4"></label>
+  </a>
+  <a class="card" id="c-smaller-things" href="projects/smaller-things.html" style="--ground: #111111; --card-ink: #fff">
+    <div class="grain"></div>
+    <div class="card-inner">
+      <p class="card-desc">A Rust signing crate, a vault-walking brain for agents, a cracked texture codec.</p>
+      <span class="card-idx">06 / 06</span>
+      <div class="scene" data-scene="smaller-things-card">
+        <pre class="code"><span class="c">// sr25519-uniffi, src/lib.rs</span>
+#[uniffi::export]
+pub fn sign(secret_key: Vec&lt;u8&gt;, message: Vec&lt;u8&gt;) -&gt; Result&lt;Vec&lt;u8&gt;, CryptoError&gt; {
+    derivation::sign(&amp;secret_key, &amp;message)
+}
+
+<span class="c"># vault-brain, from the README</span>
+$ python -m vault_brain walk --once</pre>
+      </div>
+      <h2 class="card-name display">Smaller things</h2>
+      <span class="btn">View project</span>
     </div>
-    <figcaption>Fincore: the profile that every later screen speaks to. Move the sliders and the reading changes. Illustrative numbers.</figcaption>
-  </figure>
-</article>
-
-<article id="s05" class="spread spread-list">
-  <header class="spread-head">
-    <span class="folio">05</span>
-    <p class="kicker">Smaller things.</p>
-    <h2>Side projects, forks and a droid.</h2>
-  </header>
-  <dl class="small-list">
-    <div><dt><a href="https://github.com/The-Digital-Sandbox/token-gating-admin">token-gating-admin</a></dt><dd>Per-product token gating for a storefront, with a shopper preview of what a holder and a non-holder each see. Vite, React, TypeScript, Tailwind v4.</dd></div>
-    <div><dt>Hermes Mobile</dt><dd>A platform adapter and Android app that make a phone a first-class channel for an open-source agent framework. Python plugin, push notifications, speech synthesised on send. Kotlin and Compose console. 43 plugin tests, 20 app tests.</dd></div>
-    <div><dt>Pixel Agents fork</dt><dd>A fork of a VS Code extension that draws running coding agents as pixel characters in an office. Added a tower view that stacks workspaces as floors, tool-name pills above subagents, and a sticky fade on stop so short-lived agents are visible at all.</dd></div>
-    <div><dt>DigiSkale</dt><dd>A Flutter social app built with a small team: posts, stories, follows, notifications on Firebase. My part is posting and profiles, and the data rules behind them.</dd></div>
-    <div><dt>BD-1</dt><dd>A desk-scale walking companion droid, in progress. Twelve bus servos, one IMU, printed spars on metal brackets. Walking chosen over wheels because the character is the point.</dd></div>
-  </dl>
-</article>
-
-<section id="how" class="spread spread-how">
-  <header class="spread-head">
-    <span class="folio">06</span>
-    <p class="kicker">How I work.</p>
-    <h2>When a fix fails twice, stop guessing and get evidence.</h2>
-  </header>
-  <div class="spread-text">
-    <p>An animation that would not settle was recorded frame by frame from the simulator until the broken transition was visible. The key derivation under two apps has a golden vector pinned at three layers, Rust, the FFI boundary and the iOS test, so a platform port cannot drift. Every large change gets an adversarial review from a second, independent reviewer before it merges.</p>
-    <p class="stack-line">TypeScript, Next.js, React, Kotlin, Jetpack Compose, Swift, SwiftUI, Rust, UniFFI, Firebase, Google Cloud, Playwright, GitHub Actions, Remotion, After Effects.</p>
-  </div>
-  <figure class="spread-figure figure-portrait">
-    <img src="img/portrait.jpg" alt="Wael El Hajjar" width="800" height="1000" loading="lazy">
-  </figure>
-</section>
-
-<footer id="contact" class="colophon">
-  <div>
-    <p class="colophon-name">Wael El Hajjar</p>
-    <p><a href="mailto:wael@thedigitalsandbox.co.uk">wael@thedigitalsandbox.co.uk</a><br><a href="https://github.com/The-Digital-Sandbox">github.com/The-Digital-Sandbox</a><br>Manchester, United Kingdom</p>
-  </div>
-  <p class="colophon-note">Set in Archivo and Source Serif. Hand-written, no framework. The figures are small canvases that show each mechanism, plus real recordings and a live site. Source on <a href="https://github.com/The-Digital-Sandbox/waelelhajjar.dev">GitHub</a>. 2026.</p>
-</footer>
-
+  </a>
 </div>
-<script src="script.js" defer></script>
+
+<section class="contact" id="contact">
+  <h2 class="contact-head display">Let's talk</h2>
+  <a class="btn" href="mailto:wael@thedigitalsandbox.co.uk">Contact now</a>
+  <div class="portrait"><img src="img/portrait.jpg" alt="Portrait placeholder"></div>
+  <p>I'm Wael, a software engineer in Manchester who builds the whole thing: the app people hold, the service behind it, and the layer underneath that nobody sees. Available now, remote UK or hybrid.</p>
+  <div class="contact-links">
+    <a href="https://github.com/The-Digital-Sandbox">GitHub</a>
+    <a href="https://www.linkedin.com/in/the-digital-sandbox">LinkedIn</a>
+    <a href="mailto:wael@thedigitalsandbox.co.uk">Email</a>
+  </div>
+  <div class="contact-foot"><span>&copy; 2026 waelelhajjar.dev</span><a href="#hero">Back to top</a></div>
+</section>
+</main>
+
 </body>
 </html>

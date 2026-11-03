@@ -1,0 +1,12 @@
+{
+  "image": "spondula-web-card.webp",
+  "width": 2880,
+  "height": 1800,
+  "screens": [
+    {
+      "id": 0,
+      "quad": null,
+      "radius": 0.02
+    }
+  ]
+}

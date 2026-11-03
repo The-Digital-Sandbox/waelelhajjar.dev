@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
+<title>Broken module fixture</title>
+<link rel="stylesheet" href="../../css/site.css">
+<script type="module">
+  // Deliberately broken: the import below does not exist, so no module code runs at all.
+  import initReveal from '../../js/reveal.js';
+  import missing from './missing-module.js';
+  initReveal();
+  missing();
+</script>
+</head>
+<body>
+<section class="hero" id="hero">
+  <h1 class="hero-head display reveal">Goes as deep<br>as the problem needs</h1>
+  <p class="hero-sub reveal">Fixture for a failed module load.</p>
+</section>
+</body>
+</html>

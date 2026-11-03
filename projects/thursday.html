@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday</title>
+<meta name="description" content="An assistant that runs a company from Telegram and remembers everything it has been told.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Archivo,Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/device.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/diag.js" defer></script>
+<script type="module">
+  import initReview from '../js/review.js';
+  import initClock from '../js/bar.js';
+  import initReveal from '../js/reveal.js';
+  import { composite } from '../js/screen.js';
+  import initLayers from '../js/layers.js';
+  import initConstellation, { exchangeFrom } from '../js/constellation.js';
+  initReview();
+  initClock(document.getElementById('clock'));
+  initReveal();
+  initLayers(document.getElementById('layers'));
+  document.querySelectorAll('.scene').forEach(composite);
+  const chat = document.getElementById('thursday-chat');
+  initConstellation(document.querySelector('#hero .constellation'), chat, { exchange: exchangeFrom(chat), hover: true });
+</script>
+</head>
+<body>
+
+<header class="bar"><span class="bar-time">Local <b id="clock"></b></span><a class="bar-mark" aria-hidden="true" href="../index.html">: :</a><a class="btn" href="../index.html#contact">Let's talk</a></header>
+
+<main>
+<div class="wrap">
+  <div class="p-head" id="head">
+    <div>
+      <h1 class="p-title display reveal">Thursday</h1>
+      <p class="p-lede reveal">An assistant that runs a company from Telegram and remembers everything it has been told.</p>
+    </div>
+    <div class="meta">
+      <div><span>Role</span><span>Designed and built</span></div>
+      <div><span>Years</span><span>2026</span></div>
+      <div><span>Channels</span><span>Telegram, WhatsApp, email</span></div>
+      <div><span>Underneath</span><span>A memory pipeline over a markdown vault, released as vault-brain</span></div>
+      <div><span>Status</span><span>Running daily</span></div>
+      <div><span>Code</span><span><a href="https://github.com/The-Digital-Sandbox/vault-brain">github.com/The-Digital-Sandbox/vault-brain</a></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="full thursday" id="hero">
+  <canvas class="constellation" role="img" aria-label="Notes in a vault, linked, with the path Thursday walked to answer lit up"></canvas>
+  <div class="scene" data-scene="thursday-hero" data-renders="../renders/" data-fit="device">
+    <div class="phone"><div class="notch"></div><div class="screen chat" data-screen="0" id="thursday-chat">
+      <div class="chat-title">THURSDAY</div>
+      <div class="bubble in">Weekly email is drafted. 412 recipients, three segments. Send?</div>
+      <div class="bubble out">Change the subject line, then go.</div>
+      <div class="bubble in">Sent at 09:02. Two replies need you, summaries below.</div>
+    </div></div>
+  </div>
+</div>
+<p class="caption">Illustrative. Real exchanges stay private.</p>
+
+<div class="wrap">
+  <section class="sec" id="problem">
+    <div class="reveal"><p class="sec-k">The problem</p><h2>An assistant that forgets is just a search box with manners.</h2></div>
+    <div class="reveal">
+      <p>Running a small company is mostly remembering: who was promised what, which draft is waiting, what was decided last Tuesday and why. Chat assistants are good at the next answer and bad at the last month.</p>
+      <p>Thursday is the one I built for myself. It answers on Telegram, WhatsApp and email, writes a morning brief and an end-of-day review, and keeps a ledger of what is owed to whom, without being asked.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="built">
+    <div class="reveal"><p class="sec-k">What I built</p><h2>A chief of staff you message.</h2></div>
+    <div class="reveal">
+      <p>One conversation runs the day. You ask in plain language; it reads what it knows, drafts, asks before anything leaves, and reports back. Each thread keeps its own context, so a question on Tuesday picks up where Monday left off.</p>
+      <p>The figure above is its memory: every point a note, every line a link. Each answer starts with a walk through it. Hover a note to see what kind it is.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig" id="bento">
+  <div class="bento">
+    <div class="tile big text forest">07:30. Morning brief.<br>Three meetings, two invoices due, one reply you promised on Friday.</div>
+    <div class="tile text night">Nothing leaves without a yes</div>
+    <div class="tile text forest">Overnight: 14 duplicate notes reconciled, every link repointed</div>
+    <div class="tile wide text night">&ldquo;What did I say I would send them by Friday?&rdquo;</div>
+  </div>
+</div>
+<p class="caption">Illustrative. Real exchanges stay private.</p>
+
+<div class="wrap">
+  <section class="beat" id="beat">
+    <h2 class="reveal">Let's see how we used a 400-billion-parameter model to rename a file.</h2>
+    <p class="reveal">We did, actually. Moving on.</p>
+  </section>
+
+  <section class="sec" id="underneath">
+    <div class="reveal"><p class="sec-k">Underneath</p><h2>A memory it maintains itself.</h2></div>
+    <div class="reveal">
+      <p>An agent that remembers across sessions needs its memory maintained, not just appended. Three stages run every night over a markdown vault: walk the day's captures into typed facts on the notes they are about, reconcile duplicate notes and repoint every link to them, then type the relationships and promote well-connected notes into hubs.</p>
+      <p>Ledgers make each stage safe to run twice, a budget can skip a night, and the model is any command that reads a prompt. I released the pipeline on its own as <a href="https://github.com/The-Digital-Sandbox/vault-brain">vault-brain</a>: no dependencies, 51 tests.</p>
+    </div>
+  </section>
+</div>
+
+<div id="layers" class="layers" data-layers='[{"label":"What you talk to","line":"Telegram, WhatsApp, email. The part you type into."},{"label":"What decides","line":"A model with tools, and an approval gate before anything leaves."},{"label":"What remembers","line":"A markdown vault, walked and reconciled every night."},{"label":"What acts","line":"Mail, calendar, drive, the apps it runs."}]'>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What you talk to</p><p class="layers-line">Telegram, WhatsApp, email. The part you type into.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What decides</p><p class="layers-line">A model with tools, and an approval gate before anything leaves.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What remembers</p><p class="layers-line">A markdown vault, walked and reconciled every night.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What acts</p><p class="layers-line">Mail, calendar, drive, the apps it runs.</p></div>
+</div>
+
+<a class="next" id="next" href="the-digital-sandbox.html" style="background: #D8D4CC; color: #111111">
+  <span class="next-k">Next project</span>
+  <span class="next-name display">The Digital Sandbox</span>
+</a>
+</main>
+
+</body>
+</html>

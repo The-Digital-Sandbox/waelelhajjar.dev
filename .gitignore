@@ -1,1 +1,4 @@
 .DS_Store
+.superpowers/
+docs/superpowers/
+tests/banned.local.txt

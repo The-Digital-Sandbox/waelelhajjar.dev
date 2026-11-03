@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spondula apps</title>
+<meta name="description" content="A payments network for sending money between people, in any currency, built as native iOS and Android apps and shipped to both stores.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Archivo,Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/device.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/diag.js" defer></script>
+<script type="module">
+  import initReview from '../js/review.js';
+  import initClock from '../js/bar.js';
+  import initReveal from '../js/reveal.js';
+  import initMedia from '../js/media.js';
+  import { composite } from '../js/screen.js';
+  import initLayers from '../js/layers.js';
+  initReview();
+  initClock(document.getElementById('clock'));
+  initReveal();
+  initMedia();
+  initLayers(document.getElementById('layers'));
+  document.querySelectorAll('.scene').forEach(composite);
+</script>
+</head>
+<body>
+
+<header class="bar"><span class="bar-time">Local <b id="clock"></b></span><a class="bar-mark" aria-hidden="true" href="../index.html">: :</a><a class="btn" href="../index.html#contact">Let's talk</a></header>
+
+<main>
+<div class="wrap">
+  <div class="p-head" id="head">
+    <div>
+      <h1 class="p-title display reveal">Spondula<br>apps</h1>
+      <p class="p-lede reveal">A payments network for sending money between people, in any currency, built as native iOS and Android apps and shipped to both stores.</p>
+    </div>
+    <div class="meta">
+      <div><span>Role</span><span>Founding engineer, most of it alone</span></div>
+      <div><span>Years</span><span>2025 to 2026</span></div>
+      <div><span>Platforms</span><span>iOS (Swift), Android (Kotlin)</span></div>
+      <div><span>Underneath</span><span>Rust signing core, Firebase, a custom ledger</span></div>
+      <div><span>Status</span><span>Live in both stores</span></div>
+      <div><span>Live</span><span><a href="https://apps.apple.com/gb/app/spondula/id6798353183">App Store</a><a href="https://play.google.com/store/apps/details?id=com.spondula.wallet">Google Play</a></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="full" id="hero">
+  <div class="scene" data-scene="spondula-apps-hero" data-renders="../renders/">
+    <div class="phone"><div class="notch"></div><video class="screen" data-screen="0" muted loop playsinline preload="metadata" poster="../img/poster-send.jpg"><source src="../media/send.mp4" type="video/mp4"></video></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="problem">
+    <div class="reveal"><p class="sec-k">The problem</p><h2>Sending money to a friend abroad is still slower than sending them a photo.</h2></div>
+    <div class="reveal">
+      <p>Spondula started from one question: why can't paying someone feel like messaging them? The answer involved building a lot more than an app, but the app is where people meet it, so it had to be the easiest part.</p>
+      <p>As founding engineer I built most of it: the iOS app, the Android app, and the layer underneath that signs every transaction. Your S-Handle is your payment identity, shared instead of account numbers, and transfers between handles are free.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig lineup" id="lineup">
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone small"><div class="notch"></div><img class="screen" data-screen="0" src="../img/spondula-send.png" alt=""></div></div>
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone small"><div class="notch"></div><video class="screen" data-screen="0" muted loop playsinline preload="metadata" poster="../img/poster-chat.jpg"><source src="../media/chat.mp4" type="video/mp4"></video></div></div>
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone"><div class="notch"></div><video class="screen" data-screen="0" muted loop playsinline preload="metadata" poster="../img/poster-send.jpg"><source src="../media/send.mp4" type="video/mp4"></video></div></div>
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone small"><div class="notch"></div><video class="screen" data-screen="0" muted loop playsinline preload="metadata" poster="../img/poster-teaser.jpg"><source src="../media/teaser.mp4" type="video/mp4"></video></div></div>
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone small"><div class="notch"></div><img class="screen" data-screen="0" src="../img/spondula-send.png" alt=""></div></div>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="built">
+    <div class="reveal"><p class="sec-k">What I built</p><h2>A chat you can pay inside.</h2></div>
+    <div class="reveal">
+      <p>Contacts, conversations and payments are one surface. You pick a person, you type an amount, you're done. Behind that, every balance in every currency is a real account the user controls, and every transfer is signed on the device before it leaves it.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig" id="bento">
+  <div class="bento">
+    <div class="tile big text navy">Send in any currency.<br>See the exact amount they'll get before you tap.</div>
+    <div class="tile"><img src="../img/spondula-send.png" alt=""></div>
+    <div class="tile text pale">Face ID or PIN on every send</div>
+    <div class="tile"><video muted loop playsinline preload="metadata" poster="../img/poster-chat.jpg"><source src="../media/chat.mp4" type="video/mp4"></video></div>
+    <div class="tile text black">88 currencies, one balance screen</div>
+    <div class="tile wide text cobalt">Invite a friend, both get rewarded, no card needed to start.</div>
+    <div class="tile"><video muted loop playsinline preload="metadata" poster="../img/poster-teaser.jpg"><source src="../media/teaser.mp4" type="video/mp4"></video></div>
+    <div class="tile text pale">Contacts sync, chats, payments: one tab</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="beat" id="beat">
+    <h2 class="reveal">Let's see how we applied Fitts's law to the send button.</h2>
+    <p class="reveal">Just kidding. It's big and it's at the bottom. Next section.</p>
+  </section>
+
+  <section class="sec" id="underneath">
+    <div class="reveal"><p class="sec-k">Underneath</p><h2>Goes as deep as the problem needs.</h2></div>
+    <div class="reveal">
+      <p>The apps are the top of a stack I built most of: nine repos, from the web wallet and an admin console to the two native apps and a ledger that holds every balance. Verification, push, chat and contact sync stay in step across both platforms.</p>
+      <p>The decision I would defend hardest is the signing core. A wallet that signs payments on two platforms should have one implementation of the maths, so key derivation and signing are a Rust signing core exposed to Swift and Kotlin through a single binding, with the same test vector pinned at three layers.</p>
+    </div>
+  </section>
+</div>
+
+<div id="layers" class="layers" data-layers='[{"label":"What people see","line":"Swift and Kotlin apps, one design language, two native codebases."},{"label":"What signs it","line":"A Rust core, bound to both platforms, keys never leave the device."},{"label":"What holds it","line":"Accounts in 88 currencies, a ledger, verification, rewards."},{"label":"What moves it","line":"Money in and out, every corridor the apps support."}]'>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What people see</p><p class="layers-line">Swift and Kotlin apps, one design language, two native codebases.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What signs it</p><p class="layers-line">A Rust core, bound to both platforms, keys never leave the device.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What holds it</p><p class="layers-line">Accounts in 88 currencies, a ledger, verification, rewards.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What moves it</p><p class="layers-line">Money in and out, every corridor the apps support.</p></div>
+</div>
+
+<a class="next" id="next" href="spondula-web.html">
+  <span class="next-k">Next project</span>
+  <span class="next-name display">Spondula<br>web</span>
+</a>
+</main>
+
+</body>
+</html>

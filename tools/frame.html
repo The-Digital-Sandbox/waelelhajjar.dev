@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Test helper for tools/smoke.mjs --frame WxH. Headless Chrome will not shrink its window below about
+     500px, so the page is loaded in a same-origin iframe of exactly WxH. After the iframe's load event and
+     the diag.js timer, the iframe's <html> data-* attributes are copied onto this <html>, and its markup is
+     copied into <template id="inner"> so string assertions on the dumped DOM still work. -->
+<html><head><meta charset="utf-8"><title>frame</title>
+<style>html, body { margin: 0; } iframe { border: 0; display: block; }</style>
+</head><body>
+<template id="inner"></template>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    // Only same-origin http(s) pages may be framed: anything else (javascript:, data:, another origin) is refused.
+    var u = null;
+    try { u = new URL(q.get('src') || '', location.href); } catch (e) { u = null; }
+    if (!u || !/^https?:$/.test(u.protocol) || u.origin !== location.origin) {
+      document.documentElement.setAttribute('data-frame-error', '1');
+      return;
+    }
+    var f = document.createElement('iframe');
+    f.width = q.get('w') || '390';
+    f.height = q.get('h') || '844';
+    f.style.width = f.width + 'px';
+    f.style.height = f.height + 'px';
+    var wait = Number(q.get('wait') || '900');
+    f.addEventListener('load', function () {
+      setTimeout(function () {
+        var root = f.contentDocument.documentElement;
+        Array.prototype.forEach.call(root.attributes, function (a) {
+          if (a.name.indexOf('data-') === 0) document.documentElement.setAttribute(a.name, a.value);
+        });
+        document.getElementById('inner').innerHTML = root.outerHTML;
+        document.documentElement.setAttribute('data-frame', 'done');
+      }, wait);
+    });
+    f.src = u.href;
+    document.body.appendChild(f);
+  })();
+</script>
+</body></html>

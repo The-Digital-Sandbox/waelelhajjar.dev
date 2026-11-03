@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head>
+<link rel="stylesheet" href="../../css/device.css">
+<script type="module">
+  import { composite } from '../../js/screen.js';
+  document.querySelectorAll('.scene').forEach(composite);
+</script></head>
+<body><div class="scene" data-scene="scene-fixture" data-renders="./" style="width:400px;position:relative">
+<div class="phone"><div class="notch"></div><video class="screen" data-screen="0" muted></video></div>
+</div></body></html>
