@@ -1,0 +1,12 @@
+{
+  "image": "phone-upright.webp",
+  "width": 1600,
+  "height": 3200,
+  "screens": [
+    {
+      "id": 0,
+      "quad": null,
+      "radius": 0.1333
+    }
+  ]
+}

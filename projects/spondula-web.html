@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spondula web</title>
+<meta name="description" content="The wallet webapp and the marketing site behind the apps: one TypeScript codebase for the parts people open in a browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Archivo,Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/device.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/diag.js" defer></script>
+<script type="module">
+  import initReview from '../js/review.js';
+  import initClock from '../js/bar.js';
+  import initReveal from '../js/reveal.js';
+  import initMedia from '../js/media.js';
+  import { composite } from '../js/screen.js';
+  import initLayers from '../js/layers.js';
+  initReview();
+  initClock(document.getElementById('clock'));
+  initReveal();
+  initMedia();
+  initLayers(document.getElementById('layers'));
+  document.querySelectorAll('.scene').forEach(composite);
+</script>
+</head>
+<body>
+
+<header class="bar"><span class="bar-time">Local <b id="clock"></b></span><a class="bar-mark" aria-hidden="true" href="../index.html">: :</a><a class="btn" href="../index.html#contact">Let's talk</a></header>
+
+<main>
+<div class="wrap">
+  <div class="p-head" id="head">
+    <div>
+      <h1 class="p-title display reveal">Spondula<br>web</h1>
+      <p class="p-lede reveal">The wallet webapp and the marketing site behind the apps: one TypeScript codebase for the parts people open in a browser.</p>
+    </div>
+    <div class="meta">
+      <div><span>Role</span><span>Built and run</span></div>
+      <div><span>Years</span><span>2025 to 2026</span></div>
+      <div><span>Stack</span><span>TypeScript, Next.js, Firebase, Google Cloud</span></div>
+      <div><span>Underneath</span><span>The same ledger as the apps, with a compatible signing implementation</span></div>
+      <div><span>Status</span><span>Live</span></div>
+      <div><span>Live</span><span><a href="https://spondula.com">spondula.com</a></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="full" id="hero" style="background: #EEF2F8">
+  <div class="scene" data-scene="spondula-web-hero" data-renders="../renders/">
+    <div class="laptop"><div class="lid"><img class="screen" data-screen="0" src="../img/placeholder-web.png" alt=""></div><div class="base"></div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="problem">
+    <div class="reveal"><p class="sec-k">The problem</p><h2>Most of what people touch is a browser tab.</h2></div>
+    <div class="reveal">
+      <p>Spondula is apps first, but a lot of it lives on the web: the wallet for when the app is not to hand, the site that explains the product, and the tools that keep it running.</p>
+      <p>I built and run all of it in one TypeScript codebase, so a fix to how a balance is shown is a fix everywhere it is shown.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig lineup" id="lineup" style="background: #EEF2F8">
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone small"><div class="notch"></div><img class="screen" data-screen="0" src="../img/placeholder-web.png" alt=""></div></div>
+  <div class="scene" data-scene="laptop-open" data-renders="../renders/" data-fit="device"><div class="laptop"><div class="lid"><img class="screen" data-screen="0" src="../img/placeholder-web.png" alt=""></div><div class="base"></div></div></div>
+  <div class="scene" data-scene="phone-upright" data-renders="../renders/" data-fit="device"><div class="phone small"><div class="notch"></div><img class="screen" data-screen="0" src="../img/placeholder-web.png" alt=""></div></div>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="built">
+    <div class="reveal"><p class="sec-k">What I built</p><h2>A wallet in the browser, and a front door for everyone else.</h2></div>
+    <div class="reveal">
+      <p>The web wallet does what the apps do: handles, balances, sending, history. The marketing site shares its design language with fewer buttons. A status page and an article studio sit beside them, so writing and uptime never wait on an app release.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig" id="bento">
+  <div class="bento">
+    <div class="tile big text navy">Your handle, your balances, your history.<br>The same as on the phone.</div>
+    <div class="tile"><img src="../img/placeholder-web.png" alt=""></div>
+    <div class="tile text pale">A status page that says what is down</div>
+    <div class="tile"><img src="../img/placeholder-web.png" alt=""></div>
+    <div class="tile text black">Wallet, gateway, admin: one codebase</div>
+    <div class="tile wide text cobalt">An article studio, so the writing ships without an app release.</div>
+    <div class="tile"><img src="../img/placeholder-web.png" alt=""></div>
+    <div class="tile text pale">A merchant gateway for taking payments</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="beat" id="beat">
+    <h2 class="reveal">Let's walk through the 14 micro-interactions on the balance tile.</h2>
+    <p class="reveal">There are two. Hover, and not hover.</p>
+  </section>
+
+  <section class="sec" id="underneath">
+    <div class="reveal"><p class="sec-k">Underneath</p><h2>One codebase, one ledger.</h2></div>
+    <div class="reveal">
+      <p>The web is the top of the same stack as the apps: a TypeScript wallet and gateway, an admin console, a merchant gateway, a status page and an article studio, all reading the same ledger.</p>
+      <p>Signing on the web is the reference implementation: the native core is cross-checked against it, so a payment made in a browser and one made on a phone agree.</p>
+    </div>
+  </section>
+</div>
+
+<div id="layers" class="layers" data-layers='[{"label":"What people see","line":"The wallet in a browser and the marketing site, one TypeScript codebase."},{"label":"What signs it","line":"The reference signing implementation the native core is checked against."},{"label":"What holds it","line":"The same ledger and accounts as the apps."},{"label":"What moves it","line":"Money in and out, in 88 currencies."}]'>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What people see</p><p class="layers-line">The wallet in a browser and the marketing site, one TypeScript codebase.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What signs it</p><p class="layers-line">The reference signing implementation the native core is checked against.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What holds it</p><p class="layers-line">The same ledger and accounts as the apps.</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What moves it</p><p class="layers-line">Money in and out, in 88 currencies.</p></div>
+</div>
+
+<a class="next" id="next" href="crimson-desert.html" style="background: #1A0A0C; color: #ffffff">
+  <span class="next-k">Next project</span>
+  <span class="next-name display">Crimson Desert</span>
+</a>
+</main>
+
+</body>
+</html>

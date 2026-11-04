@@ -1,0 +1,2 @@
+{ "image": "scene-laptop.png", "width": 320, "height": 240,
+  "screens": [ { "id": 0, "quad": [[0.25, 0.2], [0.75, 0.2], [0.75, 0.6], [0.25, 0.6]], "radius": 0.02 } ] }

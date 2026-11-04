@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smaller things</title>
+<meta name="description" content="The pieces underneath, and the side projects that keep the tools sharp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Archivo,Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/device.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/diag.js" defer></script>
+<script type="module">
+  import initReview from '../js/review.js';
+  import initClock from '../js/bar.js';
+  import initReveal from '../js/reveal.js';
+  import initMedia from '../js/media.js';
+  import { composite } from '../js/screen.js';
+  initReview();
+  initClock(document.getElementById('clock'));
+  initReveal();
+  initMedia();
+  document.querySelectorAll('.scene').forEach(composite);
+</script>
+</head>
+<body>
+
+<header class="bar"><span class="bar-time">Local <b id="clock"></b></span><a class="bar-mark" aria-hidden="true" href="../index.html">: :</a><a class="btn" href="../index.html#contact">Let's talk</a></header>
+
+<main>
+<div class="wrap">
+  <div class="p-head" id="head">
+    <div>
+      <h1 class="p-title display reveal">Smaller<br>things</h1>
+      <p class="p-lede reveal">The pieces underneath, and the side projects that keep the tools sharp.</p>
+    </div>
+    <div class="meta">
+      <div><span>Rust signing crate</span><span><a href="https://github.com/The-Digital-Sandbox/sr25519-uniffi">github.com/The-Digital-Sandbox/sr25519-uniffi</a></span></div>
+      <div><span>Memory pipeline</span><span><a href="https://github.com/The-Digital-Sandbox/vault-brain">github.com/The-Digital-Sandbox/vault-brain</a></span></div>
+      <div><span>Token gating</span><span><a href="https://github.com/The-Digital-Sandbox/token-gating-admin">github.com/The-Digital-Sandbox/token-gating-admin</a></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="full" id="hero" style="background: #111111">
+  <div class="scene" data-scene="smaller-things-hero" data-renders="../renders/">
+    <pre class="code"><span class="c">// sr25519-uniffi, src/lib.rs</span>
+#[uniffi::export]
+pub fn sign(secret_key: Vec&lt;u8&gt;, message: Vec&lt;u8&gt;) -&gt; Result&lt;Vec&lt;u8&gt;, CryptoError&gt; {
+    derivation::sign(&amp;secret_key, &amp;message)
+}</pre>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="sr25519-uniffi">
+    <div class="reveal"><p class="sec-k">Rust</p><h2>One implementation of the maths.</h2></div>
+    <div class="reveal">
+      <p>Key derivation, signing and addresses are one Rust crate, exposed to Swift and Kotlin through UniFFI.</p>
+      <p>The golden vector is pinned at three layers, and the signature path is cross-checked against the reference JavaScript implementation.</p>
+      <pre class="code"><span class="c">// sr25519-uniffi, src/lib.rs</span>
+#[uniffi::export]
+pub fn sign(secret_key: Vec&lt;u8&gt;, message: Vec&lt;u8&gt;) -&gt; Result&lt;Vec&lt;u8&gt;, CryptoError&gt; {
+    derivation::sign(&amp;secret_key, &amp;message)
+}</pre>
+    </div>
+  </section>
+
+  <section class="sec" id="vault-brain">
+    <div class="reveal"><p class="sec-k">Memory pipeline</p><h2>A brain that walks a vault of notes.</h2></div>
+    <div class="reveal">
+      <p>Three stages run every night over a markdown vault: type the facts, reconcile duplicate notes, promote the well-connected ones into hubs.</p>
+      <p>No dependencies, 51 tests, and the model is any command that reads a prompt.</p>
+      <pre class="code"><span class="c"># vault-brain, from the README</span>
+$ export VAULT_ROOT=/path/to/vault
+$ export LLM_COMMAND='claude -p'
+$ python -m vault_brain walk --once
+$ python -m vault_brain link --dry-run</pre>
+    </div>
+  </section>
+
+  <section class="sec" id="token-gating-admin">
+    <div class="reveal"><p class="sec-k">Storefront</p><h2>Per-product token gating, with a preview.</h2></div>
+    <div class="reveal">
+      <p>A shopper preview shows what a holder and a non-holder each see, so the gate can be checked before it goes live.</p>
+      <p>Vite, React, TypeScript, Tailwind v4.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="hermes-mobile">
+    <div class="reveal"><p class="sec-k">Android</p><h2>Hermes Mobile.</h2></div>
+    <div class="reveal">
+      <p>A platform adapter and Android app that make a phone a first-class channel for an open-source agent framework.</p>
+      <p>A Python plugin with push notifications and speech synthesised on send, and a Kotlin and Compose console. 43 plugin tests, 20 app tests.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="pixel-agents-fork">
+    <div class="reveal"><p class="sec-k">VS Code</p><h2>Pixel Agents fork.</h2></div>
+    <div class="reveal">
+      <p>A fork of a VS Code extension that draws running coding agents as pixel characters in an office.</p>
+      <p>I added a tower view that stacks workspaces as floors, tool-name pills above subagents, and a sticky fade on stop so short-lived agents are visible at all.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="digiskale">
+    <div class="reveal"><p class="sec-k">Flutter</p><h2>DigiSkale.</h2></div>
+    <div class="reveal">
+      <p>A social app built with a small team: posts, stories, follows and notifications on Firebase.</p>
+      <p>My part is posting and profiles, and the data rules behind them.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="bd-1">
+    <div class="reveal"><p class="sec-k">In progress</p><h2>BD-1.</h2></div>
+    <div class="reveal">
+      <p>A desk-scale walking companion droid: twelve bus servos, one IMU, printed spars on metal brackets.</p>
+      <p>Walking chosen over wheels, because the character is the point.</p>
+    </div>
+  </section>
+</div>
+
+<a class="next" id="next" href="spondula-apps.html" style="background: #0B1F3F; color: #ffffff">
+  <span class="next-k">Next project</span>
+  <span class="next-name display">Spondula<br>apps</span>
+</a>
+</main>
+
+</body>
+</html>

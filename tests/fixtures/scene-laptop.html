@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head>
+<link rel="stylesheet" href="../../css/device.css">
+<script type="module">
+  import { composite } from '../../js/screen.js';
+  const scene = document.querySelector('.scene');
+  // Called twice on purpose: the data-composited guard must make the second call a no-op.
+  await Promise.all([composite(scene), composite(scene)]);
+  const d = document.documentElement;
+  d.dataset.laptopDisplay = getComputedStyle(scene.querySelector('.laptop')).display;
+  d.dataset.renderCount = scene.querySelectorAll('img.render').length;
+  // A failed attempt must leave the scene retryable, and the retry must clear is-fallback.
+  const retry = document.getElementById('retry');
+  await composite(retry);
+  d.dataset.retryFirst = retry.className;
+  retry.dataset.scene = 'scene-laptop';
+  await composite(retry);
+  d.dataset.retrySecond = retry.className;
+  // An error after the screen has moved must put it back inside its device.
+  const broken = document.getElementById('broken');
+  const RO = window.ResizeObserver;
+  window.ResizeObserver = class { constructor() { throw new Error('observer'); } };
+  await composite(broken);
+  window.ResizeObserver = RO;
+  d.dataset.brokenClass = broken.className;
+  d.dataset.brokenRestored = broken.querySelector('.lid > .screen') && !broken.querySelector('img.render') && !broken.querySelector('.lid > .screen').getAttribute('style') ? '1' : '0';
+</script></head>
+<body style="margin:0"><div class="scene" data-scene="scene-laptop" data-renders="./" style="position:relative;width:640px;height:400px;overflow:hidden">
+<div class="laptop" style="width:400px"><div class="lid"><div class="screen" data-screen="0" style="background:#fff"></div></div><div class="base"></div></div>
+</div>
+<div class="scene" id="retry" data-scene="no-such-sidecar" data-renders="./" style="position:relative;width:640px;height:400px">
+<div class="laptop" style="width:400px"><div class="lid"><div class="screen" data-screen="0"></div></div><div class="base"></div></div>
+</div>
+<div class="scene" id="broken" data-scene="scene-laptop" data-renders="./" style="position:relative;width:640px;height:400px">
+<div class="laptop" style="width:400px"><div class="lid"><div class="screen" data-screen="0"></div></div><div class="base"></div></div>
+</div></body></html>

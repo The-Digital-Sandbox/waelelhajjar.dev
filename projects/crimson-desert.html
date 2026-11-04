@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.documentElement.dataset.revealReady!=='1')document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crimson Desert</title>
+<meta name="description" content="Game of Thrones dragons rebuilt inside a game that never had them, by reverse engineering a mesh format nobody had documented.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Archivo,Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/device.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/diag.js" defer></script>
+<script type="module">
+  import initReview from '../js/review.js';
+  import initClock from '../js/bar.js';
+  import initReveal from '../js/reveal.js';
+  import initMedia from '../js/media.js';
+  import { composite } from '../js/screen.js';
+  import initLayers from '../js/layers.js';
+  initReview();
+  initClock(document.getElementById('clock'));
+  initReveal();
+  initMedia();
+  initLayers(document.getElementById('layers'));
+  document.querySelectorAll('.scene').forEach(composite);
+</script>
+</head>
+<body>
+
+<header class="bar"><span class="bar-time">Local <b id="clock"></b></span><a class="bar-mark" aria-hidden="true" href="../index.html">: :</a><a class="btn" href="../index.html#contact">Let's talk</a></header>
+
+<main>
+<div class="wrap">
+  <div class="p-head" id="head">
+    <div>
+      <h1 class="p-title display reveal">Crimson<br>Desert</h1>
+      <p class="p-lede reveal">Game of Thrones dragons rebuilt inside a game that never had them, by reverse engineering a mesh format nobody had documented.</p>
+    </div>
+    <div class="meta">
+      <div><span>Role</span><span>Everything</span></div>
+      <div><span>Years</span><span>2026</span></div>
+      <div><span>Tools</span><span>Python, C++, PIX, Blender</span></div>
+      <div><span>Underneath</span><span>A codec for a format that stores no positions</span></div>
+      <div><span>Status</span><span>Playable, public repo</span></div>
+      <div><span>Code</span><span><a href="https://github.com/The-Digital-Sandbox/crimson-desert-got-dragon-mod">github.com/The-Digital-Sandbox/crimson-desert-got-dragon-mod</a></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="full" id="hero" style="background: #1A0A0C">
+  <div class="scene" data-scene="crimson-desert-hero" data-renders="../renders/">
+    <img class="still" src="../img/placeholder-dragon.png" alt="Placeholder for a 4K capture of Drogon in flight">
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="problem">
+    <div class="reveal"><p class="sec-k">The problem</p><h2>The files I pulled apart hold no vertex positions.</h2></div>
+    <div class="reveal">
+      <p>Six quantised bytes per vertex and a bounding box per submesh are all there is; the shader rebuilds the rest at runtime. I found that by tracing one draw in PIX.</p>
+      <p>I wanted the dragons from Game of Thrones in the game, which meant understanding the format first.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig lineup stills" id="lineup" style="background: #1A0A0C">
+  <img src="../img/placeholder-dragon.png" alt="Placeholder for a capture of the dragon in the game">
+  <img src="../img/placeholder-dragon.png" alt="Placeholder for a capture of the dragon in the game">
+  <img src="../img/placeholder-dragon.png" alt="Placeholder for a capture of the dragon in the game">
+</div>
+
+<div class="wrap">
+  <section class="sec" id="built">
+    <div class="reveal"><p class="sec-k">What I built</p><h2>A codec, and the patchers around it.</h2></div>
+    <div class="reveal">
+      <p>From the finding came a codec that decodes and re-encodes the format, and patchers that redirect assets to a staging directory so the game's own files are never touched.</p>
+      <p>The repo also keeps the approaches that looked right and were wrong, so nobody repeats them. The C++ loader that swaps the assets in is a separate project.</p>
+    </div>
+  </section>
+</div>
+
+<div class="fig" id="bento">
+  <div class="bento">
+    <div class="tile big text black">No positions in the file.<br>A bounding box and a grid.</div>
+    <div class="tile text navy">Six bytes per vertex</div>
+    <div class="tile"><img src="../img/placeholder-dragon.png" alt="Placeholder for a capture"></div>
+    <div class="tile"><img src="../img/placeholder-dragon.png" alt="Placeholder for a capture"></div>
+    <div class="tile text black">The game's own files are never touched</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="beat" id="beat">
+    <h2 class="reveal">Let's see how we applied agile methodology to a dragon.</h2>
+    <p class="reveal">We did not. We traced one draw call for eleven hours.</p>
+  </section>
+
+  <section class="sec" id="underneath">
+    <div class="reveal"><p class="sec-k">Underneath</p><h2>Read the shader, rebuild the maths.</h2></div>
+    <div class="reveal">
+      <p>The shader rebuilds each position at runtime from six quantised bytes per vertex and a bounding box per submesh. The codec is written to match what the trace showed.</p>
+      <p>CPU replays of the shader stages, checked against the capture until the residual was explained, are what the codec stands on.</p>
+    </div>
+  </section>
+</div>
+
+<div id="layers" class="layers" data-layers='[{"label":"What the game shows","line":"A dragon in flight, drawn by the game renderer"},{"label":"What the shader rebuilds","line":"Positions, from six quantised bytes and a bounding box"},{"label":"What the file holds","line":"Quantised coordinates and a box per submesh, no positions"},{"label":"What the loader swaps","line":"Assets redirected to a staging directory, the game files untouched"}]'>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What the game shows</p><p class="layers-line">A dragon in flight, drawn by the game renderer</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What the shader rebuilds</p><p class="layers-line">Positions, from six quantised bytes and a bounding box</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What the file holds</p><p class="layers-line">Quantised coordinates and a box per submesh, no positions</p></div>
+  <div class="layers-row"><div class="layers-rule"></div><p class="layers-label">What the loader swaps</p><p class="layers-line">Assets redirected to a staging directory, the game files untouched</p></div>
+</div>
+
+<a class="next" id="next" href="thursday.html" style="background: #07100C; color: #ffffff">
+  <span class="next-k">Next project</span>
+  <span class="next-name display">Thursday</span>
+</a>
+</main>
+
+</body>
+</html>
