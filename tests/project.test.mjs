@@ -17,9 +17,9 @@ const PAGES = [
     file: 'thursday.html',
     text: [
       '<title>Thursday</title>',
-      'An assistant that runs a company from Telegram and remembers everything it has been told.',
+      "An assistant that runs a company from Telegram, and sleeps on it. Every night it turns the day's conversations into memory it can use the next morning.",
       'Designed and built', 'Telegram, WhatsApp, email',
-      'A memory pipeline over a markdown vault, released as vault-brain', 'Running daily',
+      'A three-stage sleep cycle over a markdown vault, released as vault-brain', 'Running daily',
       'github.com/The-Digital-Sandbox/vault-brain',
       "Let's see how we used a 400-billion-parameter model to rename a file.", 'We did, actually. Moving on.',
       'class="constellation"', 'href="../index.html"', 'href="the-digital-sandbox.html"', 'The Digital Sandbox',
@@ -53,7 +53,7 @@ const PAGES = [
     file: 'the-digital-sandbox.html',
     text: [
       '<title>The Digital Sandbox</title>',
-      'A customer-messaging platform for small businesses, and the studio site in front of it, built, hosted and run end to end.',
+      'A studio that builds apps and platforms for fintech and regulated businesses, and the customer-messaging platform it grew out of. Both built, hosted and run end to end.',
       'Founder, engineer', 'Next.js, React Native, Google Cloud, Meta APIs', 'Campaign flows, a chat widget, a render queue for Autotube',
       'thedigitalsandbox.co.uk', "Let's see how we grew the audience 400% with one weird trick.", 'We replied to the comments. That was the trick.',
       'tds-home.jpg', 'A comment becomes a customer.', 'href="../index.html"', 'href="smaller-things.html"', 'Smaller things',

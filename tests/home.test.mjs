@@ -145,7 +145,7 @@ test('accessibility: the bar mark is hidden from screen readers; the portrait sa
   for (const p of ['index.html', ...readdirSync('projects').filter((f) => f.endsWith('.html')).map((f) => `projects/${f}`)]) {
     assert.match(readFileSync(p, 'utf8'), /class="bar-mark" aria-hidden="true"/, p);
   }
-  assert.ok(readFileSync('index.html', 'utf8').includes('<img src="img/portrait.jpg" alt="Portrait placeholder">'));
+  assert.ok(readFileSync('index.html', 'utf8').includes('<img src="img/portrait.jpg" alt="Wael El Hajjar">'));
 });
 
 test('cards use small-viewport height with a vh fallback, and the stack has no free-running loop', () => {
