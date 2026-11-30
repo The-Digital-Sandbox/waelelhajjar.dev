@@ -129,7 +129,7 @@ test('copy rulings: no "founded" claim, new hero lede and card line, public drag
   assert.ok(html.includes('content="Software engineer in Manchester. Founding engineer of a payments network shipped to both app stores. Rust, Kotlin, Swift, TypeScript. Looking for the next role."'));
   assert.ok(html.includes('A payments network shipped to both app stores as founding engineer, most of it alone.'));
   assert.ok(html.includes('<p class="card-desc">A payments network, built and shipped to both app stores.</p>'));
-  assert.ok(html.includes('<div class="slot">In-game capture coming</div>'));
+  assert.ok(html.includes('<img class="slot capture" src="img/crimson-castle.jpg"'));
   assert.ok(!html.includes('Windows machine'));
 });
 

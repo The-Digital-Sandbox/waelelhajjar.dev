@@ -45,7 +45,7 @@ const PAGES = [
       'Python, C++, PIX, Blender', 'A codec for a format that stores no positions', 'Playable, public repo',
       'github.com/The-Digital-Sandbox/crimson-desert-got-dragon-mod', 'No positions in the file', 'Six bytes per vertex',
       "Let's see how we applied agile methodology to a dragon.", 'We did not. We traced one draw call for eleven hours.',
-      'placeholder-dragon.png', 'href="../index.html"', 'href="thursday.html"', 'Thursday',
+      'crimson-fire.jpg', 'href="../index.html"', 'href="thursday.html"', 'Thursday',
     ],
     layers: ['What the game shows', 'What the shader rebuilds', 'What the file holds', 'What the loader swaps'],
   },

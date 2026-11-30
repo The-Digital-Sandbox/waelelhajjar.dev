@@ -254,3 +254,6 @@
   display: block;
 }
 .card-desc, .card-idx, .card-name, .card .btn { z-index: 1; }
+
+/* A real in-game capture in a card's slot: same box, no dashed outline. */
+.slot.capture { display: block; border: 0; padding: 0; object-fit: cover; border-radius: 10px; }
